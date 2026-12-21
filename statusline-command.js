@@ -27,7 +27,7 @@ if (process.env.CLAUDE_STATUSLINE_DEBUG) {
 
 let data = {};
 try {
-  data = JSON.parse(raw || "{}");
+  data = JSON.parse(raw || "{}") || {}; // a bare `null` is valid JSON
 } catch {}
 
 // ---------- styling ----------

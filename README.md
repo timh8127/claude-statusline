@@ -2,6 +2,8 @@
 
 A colored status line for [Claude Code](https://claude.com/claude-code):
 
+![The status line through a session: context and usage fill up, the prompt cache counts down and goes cold, and on a narrow terminal it drops detail until it fits](docs/demo.gif)
+
 ```
 ◆ Opus 5.5 ●●●○○ high │ ctx ▰▰▱▱▱▱▱▱ 23% 230k/1M │ cache ▰▰▰▱ 4m05s │ 5h ▰▰▰▱▱▱ 42% ↻ 2h13m │ 7d ▰▰▰▰▰▱ 81%
 ```
@@ -57,3 +59,7 @@ The installer copies `statusline-command.js` into `~/.claude/` (or `$CLAUDE_CONF
 - **Debugging:** set `CLAUDE_STATUSLINE_DEBUG=1` to write each raw payload to
   `~/.claude/statusline-last.json`.
 - **Test by hand:** `echo '{}' | node ~/.claude/statusline-command.js`
+
+## License
+
+[MIT](LICENSE)

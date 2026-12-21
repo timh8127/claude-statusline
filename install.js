@@ -24,7 +24,8 @@ let original = null;
 if (fs.existsSync(SETTINGS)) {
   original = fs.readFileSync(SETTINGS, "utf8");
   try {
-    settings = JSON.parse(original);
+    // Some Windows editors save a UTF-8 BOM, which JSON.parse rejects.
+    settings = JSON.parse(original.replace(/^\uFEFF/, ""));
   } catch (err) {
     console.error(`Could not parse ${SETTINGS}: ${err.message}`);
     console.error("Fix the file (or add the statusLine entry by hand) and re-run.");
